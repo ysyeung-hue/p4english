@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Festival Café - Countable & Uncountable Role-Play</title>
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (Kid-Friendly, High Contrast, Google Sites Safe)
+       ========================================================================== */
+    :root {
+      --bg-sky: #FFF8EB;
+      --bg-card: #FFFFFF;
+      --primary: #FF6B35;
+      --primary-dark: #D94E1F;
+      --secondary: #2EC4B6;
+      --secondary-dark: #1E968B;
+      --accent-yellow: #FFBF00;
+      --accent-purple: #7B2CBF;
+      --text-dark: #2B2D42;
+      --text-muted: #5C6178;
+      --success: #28A745;
+      --success-bg: #E6F8EC;
+      --error: #E63946;
+      --error-bg: #FDECEA;
+      --border-soft: #E5E7EB;
+      --shadow-card: 0 8px 20px rgba(43, 45, 66, 0.1);
+      --shadow-btn: 0 4px 0 rgba(0, 0, 0, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-main: 'Comic Sans MS', 'Chalkboard SE', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: linear-gradient(180deg, #FFE8C8 0%, #FFF8EB 100%);
+      font-family: var(--font-main);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT CONTAINER & AWNING HEADER
+       ========================================================================== */
+    .app-wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Striped Cafe Awning */
+    .awning {
+      height: 18px;
+      border-radius: 14px 14px 0 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #FF6B35 0px,
+        #FF6B35 28px,
+        #FFFFFF 28px,
+        #FFFFFF 56px
+      );
+      box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    }
+
+    .top-bar {
+      background: var(--bg-card);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      border-bottom: 4px solid #F3D9B1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      background: #FFF0D6;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid var(--accent-yellow);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE PILLS
+       ========================================================================== */
+    .btn {
+      font-family: var(--font-main);
+      font-weight: bold;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      box-shadow: var(--shadow-btn);
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #FFF;
+    }
+    .btn-secondary:hover { background: var(--secondary-dark); }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--text-dark);
+    }
+    .btn-yellow:hover { background: #E5AC00; }
+
+    .btn-ghost {
+      background: #F3F4F6;
+      color: var(--text-dark);
+      box-shadow: 0 2px 0 #D1D5DB;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    .btn-ghost:hover { background: #E5E7EB; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ==========================================================================
+       4. SCREENS & CARDS
+       ========================================================================== */
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid #F7E6CE;
+    }
+
+    /* Start Screen */
+    .hero-box {
+      text-align: center;
+      padding: 16px 10px;
+    }
+
+    .hero-emojis {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      letter-spacing: 6px;
+    }
+
+    .hero-box h2 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 20px;
+      font-size: 1rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .mode-card {
+      background: #FFFDF9;
+      border: 3px solid #F3D9B1;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .mode-icon {
+      font-size: 3rem;
+      margin-bottom: 8px;
+    }
+
+    .mode-card h3 {
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .mode-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       5. HUD (SCORE, PROGRESS, STREAK)
+       ========================================================================== */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFF5E4;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      border: 2px solid #F5DCB4;
+    }
+
+    .hud-pill {
+      background: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #EAD2AC;
+    }
+
+    /* ==========================================================================
+       6. MODE 1: CUSTOMER ORDER BUILDER
+       ========================================================================== */
+    .dialogue-stage {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #F0F9FF;
+      border: 2px solid #BAE6FD;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-box {
+      font-size: 3.1rem;
+      background: #FFFFFF;
+      border-radius: 50%;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #7DD3FC;
+    }
+
+    .speech-bubble {
+      flex: 1;
+    }
+
+    .speaker-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: #0369A1;
+      letter-spacing: 0.5px;
+    }
+
+    .speech-text {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--text-dark);
+      margin: 2px 0 6px;
+    }
+
+    .craving-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FEF3C7;
+      border: 2px dashed #F59E0B;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: #92400E;
+      font-weight: bold;
+    }
+
+    /* Sentence Strip Builder */
+    .sentence-tray {
+      background: #FFFBEB;
+      border: 3px solid var(--accent-yellow);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: bold;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot-fixed {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .slot-blank {
+      background: #FFFFFF;
+      border: 2px dashed #94A3B8;
+      color: #64748B;
+      min-width: 110px;
+      justify-content: center;
+    }
+
+    .slot-filled-1 {
+      background: #DBEAFE;
+      border: 2px solid #3B82F6;
+      color: #1E40AF;
+    }
+
+    .slot-filled-2 {
+      background: #FCE7F3;
+      border: 2px solid #EC4899;
+      color: #9D174D;
+    }
+
+    .slot-filled-3 {
+      background: #D1FAE5;
+      border: 2px solid #10B981;
+      color: #065F46;
+    }
+
+    /* Choice Banks */
+    .step-section {
+      margin-bottom: 14px;
+    }
+
+    .step-label {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .tile-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tile-btn {
+      font-family: var(--font-main);
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      box-shadow: 0 3px 0 #CBD5E1;
+    }
+
+    .tile-btn:hover {
+      border-color: var(--primary);
+      background: #FFF7ED;
+    }
+
+    .tile-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       7. MODE 2: SPEED WAITER (COUNTABLE VS UNCOUNTABLE)
+       ========================================================================== */
+    .waiter-arena {
+      text-align: center;
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid #CBD5E1;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #2EC4B6, #FFBF00, #FF6B35);
+      transition: width 0.1s linear;
+    }
+
+    .customer-stage {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFFBEB 100%);
+      border: 3px solid #FDE047;
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .customer-visual {
+      font-size: 3.4rem;
+      margin-bottom: 4px;
+      display: inline-block;
+      animation: bounceGentle 2s infinite;
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .food-showcase {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #F59E0B;
+      margin: 8px 0;
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    .food-showcase .emoji {
+      font-size: 2rem;
+    }
+
+    .order-line {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--text-dark);
+      margin-top: 8px;
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid #E2E8F0;
+    }
+
+    .gap-highlight {
+      display: inline-block;
+      min-width: 75px;
+      border-bottom: 3px dashed var(--primary);
+      color: var(--primary);
+      padding: 0 6px;
+    }
+
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 600px) {
+      .tray-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tray-btn {
+      font-family: var(--font-main);
+      background: #FFFFFF;
+      border: 3px solid var(--secondary);
+      border-radius: var(--radius-md);
+      padding: 14px 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--secondary-dark);
+      transition: transform 0.1s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tray-btn:hover {
+      background: #F0FDFA;
+      transform: translateY(-2px);
+    }
+
+    .tray-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--secondary-dark);
+    }
+
+    .tray-main {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--secondary-dark);
+    }
+
+    .tray-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. FEEDBACK BANNER & MODAL
+       ========================================================================== */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.success {
+      display: flex;
+      background: var(--success-bg);
+      border: 2px solid var(--success);
+      color: #155724;
+    }
+
+    .feedback-box.error {
+      display: flex;
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      color: #721C24;
+    }
+
+    .feedback-content {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .feedback-title {
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    /* Grammar Helper Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 25, 40, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 650px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      border: 4px solid var(--accent-yellow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .grammar-table th, .grammar-table td {
+      border: 2px solid #E2E8F0;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .grammar-table th {
+      background: #FFF5E4;
+      color: var(--primary-dark);
+    }
+
+    .tag-count {
+      background: #DBEAFE;
+      color: #1E40AF;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    .tag-uncount {
+      background: #FCE7F3;
+      color: #9D174D;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    /* Summary Screen */
+    .summary-box {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .stars-display {
+      font-size: 3rem;
+      margin: 10px 0;
+      letter-spacing: 6px;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 520px) {
+      .brand h1 { font-size: 1.05rem; }
+      .dialogue-stage { flex-direction: column; align-items: center; text-align: center; }
+      .order-line { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Decorative Cafe Awning -->
+    <div class="awning"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎪</div>
+        <div>
+          <h1>Food Festival Café</h1>
+          <span>Book 4A Units 5 &amp; 6 • Countable &amp; Uncountable Role-Play</span>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btnGrammarHelper" class="btn btn-yellow" type="button">
+          📖 Grammar Helper
+        </button>
+        <button id="btnSoundToggle" class="btn btn-ghost" type="button" title="Toggle Sound">
+          🔊 Sound: ON
+        </button>
+        <button id="btnHome" class="btn btn-ghost" type="button" style="display:none;">
+          🏠 Menu
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SCREEN 1: START / MODE SELECTION
+         ====================================================================== -->
+    <main id="screenStart" class="screen active">
+      <div class="card hero-box">
+        <div class="hero-emojis" aria-hidden="true">🍕🧁🥤🍤🍝</div>
+        <h2>Welcome to the Food Festival!</h2>
+        <p>
+          Practice ordering yummy dishes, desserts, and drinks! Remember to check if a food is
+          <strong>countable</strong> (<em>a, an, -s</em>) or <strong>uncountable</strong> (<em>some, a glass of, a plate of</em>).
+        </p>
+
+        <div class="mode-grid">
+          <!-- Mode 1 Card -->
+          <div class="mode-card">
+            <div>
+              <div class="mode-icon">🗣️</div>
+              <h3>Mode 1: Customer Order Builder</h3>
+              <p>
+                Read what you are craving and build a complete restaurant sentence using
+                <strong>"I would like ... because I like ... food."</strong>
+              </p>
+            </div>
+            <button id="startMode1" class="btn btn-primary" type="button">
+              ▶ Play Order Builder
+            </button>
+          </div>
+
+          <!-- Mode 2 Card -->
+          <div class="mode-card">
+            <div>
+              <div class="mode-icon">🧑‍🍳</div>
+              <h3>Mode 2: Speed Waiter</h3>
+              <p>
+                Serve customers at your stall! Pick the right grammar tray
+                (<strong>a</strong>, <strong>an</strong>, <strong>some</strong>, or <strong>plural -s</strong>) before they leave!
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button id="startMode2Timed" class="btn btn-secondary" type="button">
+                ⏱️ Play Timed Challenge
+              </button>
+              <button id="startMode2Relaxed" class="btn btn-ghost" type="button">
+                🐢 Play Relaxed (No Timer)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         SCREEN 2: MODE 1 - CUSTOMER ORDER BUILDER
+         ====================================================================== -->
+    <section id="screenMode1" class="screen">
+      <div class="hud">
+        <div class="hud-pill">📋 Order <span id="m1Progress">1 / 6</span></div>
+        <div class="hud-pill">⭐ Score: <span id="m1Score">0</span></div>
+        <div class="hud-pill">🔥 Streak: <span id="m1Streak">0</span></div>
+      </div>
+
+      <div class="card">
+        <!-- Waiter Dialogue & Student Craving -->
+        <div class="dialogue-stage">
+          <div class="avatar-box" aria-hidden="true">👨‍🍳</div>
+          <div class="speech-bubble">
+            <div class="speaker-tag">Stall Chef Leo says:</div>
+            <div class="speech-text">"Welcome to our stall! What would you like to eat or drink today?"</div>
+            <div class="craving-badge">
+              <span>💭 Your Craving:</span>
+              <span id="m1PromptText">Loading...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Sentence Builder Tray -->
+        <div class="sentence-tray" aria-live="polite">
+          <span class="slot slot-fixed">I would like</span>
+          <span id="slotQuantifier" class="slot slot-blank">[ a / an / some... ]</span>
+          <span id="slotFood" class="slot slot-blank">[ dish / drink ]</span>
+          <span class="slot slot-fixed">because I like</span>
+          <span id="slotAdj" class="slot slot-blank">[ adjective ]</span>
+          <span class="slot slot-fixed">food / drinks!</span>
+        </div>
+
+        <!-- Step 1: Quantifier / Article -->
+        <div class="step-section">
+          <div class="step-label">
+            <span class="step-num">1</span> Choose the right article or container:
+          </div>
+          <div id="m1QuantifierTiles" class="tile-group"></div>
+        </div>
+
+        <!-- Step 2: Dish / Drink -->
+        <div class="step-section">
+          <div class="step-label">
+            <span class="step-num">2</span> Choose the food or drink item:
+          </div>
+          <div id="m1FoodTiles" class="tile-group"></div>
+        </div>
+
+        <!-- Step 3: Adjective Reason -->
+        <div class="step-section">
+          <div class="step-label">
+            <span class="step-num">3</span> Choose the describing word (adjective):
+          </div>
+          <div id="m1AdjTiles" class="tile-group"></div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="m1CheckBtn" class="btn btn-primary" type="button">
+            ✅ Place My Order!
+          </button>
+          <button id="m1ClearBtn" class="btn btn-ghost" type="button">
+            🔄 Clear Choices
+          </button>
+        </div>
+
+        <!-- Feedback Area -->
+        <div id="m1Feedback" class="feedback-box">
+          <div class="feedback-content">
+            <div id="m1FeedbackTitle" class="feedback-title"></div>
+            <div id="m1FeedbackMsg"></div>
+          </div>
+          <button id="m1NextBtn" class="btn btn-primary" type="button" style="display:none;">
+            Next Order ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: MODE 2 - SPEED WAITER
+         ====================================================================== -->
+    <section id="screenMode2" class="screen">
+      <div class="hud">
+        <div class="hud-pill">🧑‍🤝‍🧑 Customer <span id="m2Progress">1 / 8</span></div>
+        <div class="hud-pill">⭐ Score: <span id="m2Score">0</span></div>
+        <div class="hud-pill">🔥 Streak: <span id="m2Streak">0</span></div>
+      </div>
+
+      <div class="card waiter-arena">
+        <div id="m2TimerWrap" class="timer-bar-wrap">
+          <div id="m2TimerFill" class="timer-bar-fill"></div>
+        </div>
+
+        <div class="customer-stage">
+          <div id="m2CustomerEmoji" class="customer-visual">👧</div>
+          <div>
+            <span class="speaker-tag" id="m2CustomerName">Customer Amy says:</span>
+          </div>
+
+          <div class="food-showcase">
+            <span id="m2FoodEmoji" class="emoji">🧁</span>
+            <span id="m2FoodLabel">cupcake</span>
+          </div>
+
+          <div id="m2SentenceDisplay" class="order-line">
+            "I would like <span class="gap-highlight">___</span> cupcake, please."
+          </div>
+        </div>
+
+        <p style="font-weight:bold; color:var(--text-muted); margin-bottom:10px;">
+          Tap the correct grammar tray to complete the customer's order:
+        </p>
+
+        <div class="tray-grid">
+          <button class="tray-btn" data-choice="a" type="button">
+            <span class="tray-main">a</span>
+            <span class="tray-sub">1 consonant item</span>
+          </button>
+          <button class="tray-btn" data-choice="an" type="button">
+            <span class="tray-main">an</span>
+            <span class="tray-sub">1 vowel (a, e, i, o, u)</span>
+          </button>
+          <button class="tray-btn" data-choice="some" type="button">
+            <span class="tray-main">some</span>
+            <span class="tray-sub">Uncountable / Plural</span>
+          </button>
+          <button class="tray-btn" data-choice="container" type="button">
+            <span id="m2ContainerMain" class="tray-main">a glass of</span>
+            <span class="tray-sub">Container rescue!</span>
+          </button>
+        </div>
+
+        <!-- Feedback Area -->
+        <div id="m2Feedback" class="feedback-box" style="text-align:left;">
+          <div class="feedback-content">
+            <div id="m2FeedbackTitle" class="feedback-title"></div>
+            <div id="m2FeedbackMsg"></div>
+          </div>
+          <button id="m2NextBtn" class="btn btn-secondary" type="button">
+            Next Customer ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: END OF ROUND SUMMARY
+         ====================================================================== -->
+    <section id="screenSummary" class="screen">
+      <div class="card summary-box">
+        <div style="font-size:3rem;">🎉🏆🎊</div>
+        <h2 style="font-size:1.6rem; color:var(--primary-dark);">Shift Complete! Well Done!</h2>
+        <div id="summaryStars" class="stars-display">⭐⭐⭐</div>
+        <div id="summaryScore" class="score-big">Score: 600</div>
+        <p id="summaryMessage" style="color:var(--text-muted); max-width:500px; margin:0 auto 20px;">
+          You are a Food Festival superstar! You know how to order countable and uncountable foods politely.
+        </p>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button id="btnPlayAgain" class="btn btn-primary" type="button">
+            🔄 Play Again
+          </button>
+          <button id="btnBackToMenu" class="btn btn-secondary" type="button">
+            🏠 Choose Another Mode
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       GRAMMAR HELPER MODAL (Cheat Sheet for P4 Students)
+       ======================================================================== -->
+  <div id="grammarModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="color:var(--primary-dark); font-size:1.25rem;">
+          📖 Countable vs. Uncountable Food Guide
+        </h3>
+        <button id="closeModalBtn" class="btn btn-ghost" type="button">✖ Close</button>
+      </div>
+
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Food Group</th>
+            <th>Rule</th>
+            <th>Book 4A Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-count">Singular Countable</span><br><small>(1 whole item)</small></td>
+            <td>Use <strong>a</strong> or <strong>an</strong> (before a, e, i, o, u).</td>
+            <td><strong>a</strong> cupcake, <strong>a</strong> fruit tart, <strong>a</strong> pancake, <strong>an</strong> apple pie</td>
+          </tr>
+          <tr>
+            <td><span class="tag-count">Plural Countable</span><br><small>(2 or more items)</small></td>
+            <td>Add <strong>-s</strong> at the end. Use <strong>some</strong> or <strong>the</strong>. Never use <em>a / an</em>!</td>
+            <td>spring roll<strong>s</strong>, baked oyster<strong>s</strong>, sweet and sour prawn<strong>s</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag-uncount">Uncountable</span><br><small>(Liquids, sauces, blobs)</small></td>
+            <td><strong>NO a / an</strong> and <strong>NO -s</strong>! Use <strong>some</strong> or a container (<em>a glass of, a plate of</em>).</td>
+            <td>spaghetti, chicken curry, lemonade, yoghurt, jelly, pizza</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:#FFFBEB; padding:10px 12px; border-radius:10px; border:2px dashed #F59E0B; font-size:0.9rem;">
+        <strong>💡 Top Tip:</strong> Remember our sentence pattern:<br>
+        <em>"I would like <strong>an apple pie</strong> because I like <strong>sweet</strong> food!"</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT GAME ENGINE (Self-Contained, Web Audio SFX, Error-Handled)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. SOUND SYNTHESIZER (Web Audio API - Zero External MP3s Needed)
+         ---------------------------------------------------------------------- */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playTone(type) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (type === 'success') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);       // C5
+            osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+            osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+            osc.start(now);
+            osc.stop(now + 0.42);
+          } else if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(175, now + 0.25);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          }
+        } catch (err) {
+          // Silently ignore audio errors in restricted iframes
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         2. CURRICULUM DATA (Book 4A Units 5 & 6 Vocabulary & Grammar Rules)
+         ---------------------------------------------------------------------- */
+      const MODE1_SCENARIOS = [
+        {
+          prompt: "🥧 You want a sweet dessert made with apples! (1 whole pie)",
+          targetFood: "apple pie",
+          foodOptions: ["apple pie", "chicken curry", "spring rolls"],
+          validQuantifiers: ["an"],
+          quantifierOptions: ["a", "an", "some", "a glass of"],
+          targetAdj: "sweet",
+          adjOptions: ["sweet", "spicy", "salty"],
+          explanation: "'Apple pie' is singular countable and starts with a vowel sound ('a'), so we say 'an apple pie'!"
+        },
+        {
+          prompt: "🍜 You are hungry for a hot noodle dish from Italy! (Uncountable)",
+          targetFood: "spaghetti",
+          foodOptions: ["spaghetti", "cupcake", "baked oysters"],
+          validQuantifiers: ["some", "a plate of"],
+          quantifierOptions: ["a", "an", "some", "a plate of"],
+          targetAdj: "oily",
+          adjOptions: ["oily", "crispy", "sour"],
+          explanation: "'Spaghetti' is uncountable! We cannot say 'a spaghetti'. We use 'some spaghetti' or 'a plate of spaghetti'."
+        },
+        {
+          prompt: "🌯 You want crunchy Chinese snacks! (Plural countable)",
+          targetFood: "spring rolls",
+          foodOptions: ["spring rolls", "yoghurt", "pancake"],
+          validQuantifiers: ["some"],
+          quantifierOptions: ["a", "an", "some", "a cup of"],
+          targetAdj: "crispy",
+          adjOptions: ["crispy", "sweet", "cold"],
+          explanation: "'Spring rolls' ends in -s (plural countable), so we never use 'a' or 'an'. 'Some spring rolls' is great!"
+        },
+        {
+          prompt: "🍋 You are thirsty for a cold, sour yellow drink! (Uncountable liquid)",
+          targetFood: "lemonade",
+          foodOptions: ["lemonade", "fruit tart", "sweet and sour prawns"],
+          validQuantifiers: ["some", "a glass of"],
+          quantifierOptions: ["a", "an", "some", "a glass of"],
+          targetAdj: "sour",
+          adjOptions: ["sour", "spicy", "chewy"],
+          explanation: "'Lemonade' is an uncountable liquid! Use 'some lemonade' or rescue it with a container: 'a glass of lemonade'."
+        },
+        {
+          prompt: "🧁 You want 1 small chocolate cake for dessert! (Singular countable)",
+          targetFood: "cupcake",
+          foodOptions: ["cupcake", "jelly", "chicken curry"],
+          validQuantifiers: ["a"],
+          quantifierOptions: ["a", "an", "some", "a bowl of"],
+          targetAdj: "sweet",
+          adjOptions: ["sweet", "salty", "spicy"],
+          explanation: "'Cupcake' is singular countable and starts with a consonant sound ('c'), so we say 'a cupcake'!"
+        },
+        {
+          prompt: "🍛 You want hot, spicy Indian meat and sauce! (Uncountable)",
+          targetFood: "chicken curry",
+          foodOptions: ["chicken curry", "apple pie", "pancake"],
+          validQuantifiers: ["some", "a bowl of"],
+          quantifierOptions: ["a", "an", "some", "a bowl of"],
+          targetAdj: "spicy",
+          adjOptions: ["spicy", "sweet", "crispy"],
+          explanation: "'Chicken curry' is uncountable! We say 'some chicken curry' or 'a bowl of chicken curry'."
+        }
+      ];
+
+      const MODE2_CUSTOMERS = [
+        {
+          customerEmoji: "👦",
+          customerName: "Tom",
+          emoji: "🥧",
+          itemText: "apple pie",
+          sentenceBefore: "I would like ",
+          sentenceAfter: " apple pie, please.",
+          correctChoice: "an",
+          containerLabel: "a slice of",
+          reason: "'Apple pie' is 1 countable pie starting with 'a', so use 'an'!"
+        },
+        {
+          customerEmoji: "👧",
+          customerName: "Alice",
+          emoji: "🥤",
+          itemText: "lemonade",
+          sentenceBefore: "Can I have ",
+          sentenceAfter: " lemonade, please?",
+          correctChoice: "container",
+          alsoAccept: ["some"],
+          containerLabel: "a glass of",
+          reason: "'Lemonade' is uncountable! Both 'a glass of' and 'some' work—never 'a lemonade'!"
+        },
+        {
+          customerEmoji: "👩",
+          customerName: "Mrs. Chan",
+          emoji: "🍤",
+          itemText: "sweet and sour prawns",
+          sentenceBefore: "I would like ",
+          sentenceAfter: " sweet and sour prawns.",
+          correctChoice: "some",
+          containerLabel: "a plate of",
+          reason: "'Sweet and sour prawns' is plural (-s), so we use 'some' (or 'a plate of')—never 'a'!"
+        },
+        {
+          customerEmoji: "🧑",
+          customerName: "Jake",
+          emoji: "🧁",
+          itemText: "cupcake",
+          sentenceBefore: "I want ",
+          sentenceAfter: " chocolate cupcake, please!",
+          correctChoice: "a",
+          containerLabel: "a box of",
+          reason: "'Cupcake' is 1 countable item starting with a consonant sound, so use 'a'!"
+        },
+        {
+          customerEmoji: "👵",
+          customerName: "Grandma",
+          emoji: "🍨",
+          itemText: "yoghurt",
+          sentenceBefore: "May I have ",
+          sentenceAfter: " strawberry yoghurt?",
+          correctChoice: "container",
+          alsoAccept: ["some"],
+          containerLabel: "a cup of",
+          reason: "'Yoghurt' is uncountable! Use 'a cup of' or 'some'—never 'a yoghurt'!"
+        },
+        {
+          customerEmoji: "🧒",
+          customerName: "Gary",
+          emoji: "🥧",
+          itemText: "fruit tart",
+          sentenceBefore: "I would like ",
+          sentenceAfter: " fruit tart, please.",
+          correctChoice: "a",
+          containerLabel: "a glass of",
+          reason: "'Fruit tart' is 1 countable dessert starting with 'f', so we use 'a'!"
+        },
+        {
+          customerEmoji: "👨",
+          customerName: "Mr. Lee",
+          emoji: "🦪",
+          itemText: "baked oysters",
+          sentenceBefore: "We would like ",
+          sentenceAfter: " baked oysters.",
+          correctChoice: "some",
+          containerLabel: "a plate of",
+          reason: "'Baked oysters' is plural countable (-s), so use 'some' (or 'a plate of')!"
+        },
+        {
+          customerEmoji: "👧",
+          customerName: "Lucy",
+          emoji: "🍮",
+          itemText: "jelly",
+          sentenceBefore: "Can I have ",
+          sentenceAfter: " mango jelly, please?",
+          correctChoice: "some",
+          alsoAccept: ["container"],
+          containerLabel: "a bowl of",
+          reason: "'Jelly' is uncountable! Use 'some' or 'a bowl of'—never 'a jelly'!"
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. STATE MANAGEMENT
+         ---------------------------------------------------------------------- */
+      const state = {
+        currentMode: null, // 'mode1' | 'mode2'
+        m2Timed: true,
+        index: 0,
+        score: 0,
+        streak: 0,
+        maxQuestions: 0,
+        // Mode 1 selections
+        selQuantifier: null,
+        selFood: null,
+        selAdj: null,
+        m1Locked: false,
+        // Mode 2 timer
+        m2Locked: false,
+        timerInterval: null,
+        timeLeft: 100
+      };
+
+      /* ----------------------------------------------------------------------
+         4. DOM ELEMENT REFERENCES
+         ---------------------------------------------------------------------- */
+      const screens = {
+        start: document.getElementById('screenStart'),
+        mode1: document.getElementById('screenMode1'),
+        mode2: document.getElementById('screenMode2'),
+        summary: document.getElementById('screenSummary')
+      };
+
+      const btnHome = document.getElementById('btnHome');
+      const btnSoundToggle = document.getElementById('btnSoundToggle');
+      const btnGrammarHelper = document.getElementById('btnGrammarHelper');
+      const grammarModal = document.getElementById('grammarModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      /* ----------------------------------------------------------------------
+         5. HELPER FUNCTIONS
+         ---------------------------------------------------------------------- */
+      function showScreen(screenName) {
+        clearTimer();
+        Object.keys(screens).forEach(key => {
+          screens[key].classList.toggle('active', key === screenName);
+        });
+        btnHome.style.display = screenName === 'start' ? 'none' : 'inline-flex';
+      }
+
+      function clearTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. MODE 1 LOGIC: CUSTOMER ORDER BUILDER
+         ---------------------------------------------------------------------- */
+      let m1Deck = [];
+
+      function startMode1() {
+        playTone('click');
+        state.currentMode = 'mode1';
+        m1Deck = shuffleArray(MODE1_SCENARIOS);
+        state.index = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.maxQuestions = m1Deck.length;
+        showScreen('mode1');
+        renderMode1Question();
+      }
+
+      function renderMode1Question() {
+        const item = m1Deck[state.index];
+        state.selQuantifier = null;
+        state.selFood = null;
+        state.selAdj = null;
+        state.m1Locked = false;
+
+        // Update HUD
+        document.getElementById('m1Progress').textContent = `${state.index + 1} / ${state.maxQuestions}`;
+        document.getElementById('m1Score').textContent = state.score;
+        document.getElementById('m1Streak').textContent = state.streak;
+
+        // Prompt
+        document.getElementById('m1PromptText').textContent = item.prompt;
+
+        // Reset Sentence Slots
+        updateSentenceSlots();
+
+        // Hide feedback
+        const fb = document.getElementById('m1Feedback');
+        fb.className = 'feedback-box';
+        document.getElementById('m1NextBtn').style.display = 'none';
+        document.getElementById('m1CheckBtn').disabled = false;
+
+        // Render Tile Groups
+        renderTileGroup('m1QuantifierTiles', item.quantifierOptions, 'quantifier');
+        renderTileGroup('m1FoodTiles', shuffleArray(item.foodOptions), 'food');
+        renderTileGroup('m1AdjTiles', shuffleArray(item.adjOptions), 'adj');
+      }
+
+      function renderTileGroup(containerId, options, category) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile-btn';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (state.m1Locked) return;
+            playTone('click');
+            if (category === 'quantifier') state.selQuantifier = opt;
+            if (category === 'food') state.selFood = opt;
+            if (category === 'adj') state.selAdj = opt;
+
+            // Highlight active tile
+            Array.from(container.children).forEach(c => c.classList.remove('selected'));
+            btn.classList.add('selected');
+            updateSentenceSlots();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function updateSentenceSlots() {
+        const s1 = document.getElementById('slotQuantifier');
+        const s2 = document.getElementById('slotFood');
+        const s3 = document.getElementById('slotAdj');
+
+        if (state.selQuantifier) {
+          s1.textContent = state.selQuantifier;
+          s1.className = 'slot slot-filled-1';
+        } else {
+          s1.textContent = '[ a / an / some... ]';
+          s1.className = 'slot slot-blank';
+        }
+
+        if (state.selFood) {
+          s2.textContent = state.selFood;
+          s2.className = 'slot slot-filled-2';
+        } else {
+          s2.textContent = '[ dish / drink ]';
+          s2.className = 'slot slot-blank';
+        }
+
+        if (state.selAdj) {
+          s3.textContent = state.selAdj;
+          s3.className = 'slot slot-filled-3';
+        } else {
+          s3.textContent = '[ adjective ]';
+          s3.className = 'slot slot-blank';
+        }
+      }
+
+      document.getElementById('m1ClearBtn').addEventListener('click', () => {
+        if (state.m1Locked) return;
+        playTone('click');
+        state.selQuantifier = null;
+        state.selFood = null;
+        state.selAdj = null;
+        document.querySelectorAll('#screenMode1 .tile-btn').forEach(b => b.classList.remove('selected'));
+        updateSentenceSlots();
+        document.getElementById('m1Feedback').className = 'feedback-box';
+      });
+
+      document.getElementById('m1CheckBtn').addEventListener('click', () => {
+        if (state.m1Locked) return;
+        const item = m1Deck[state.index];
+        const fb = document.getElementById('m1Feedback');
+        const fbTitle = document.getElementById('m1FeedbackTitle');
+        const fbMsg = document.getElementById('m1FeedbackMsg');
+
+        if (!state.selQuantifier || !state.selFood || !state.selAdj) {
+          playTone('error');
+          fb.className = 'feedback-box error';
+          fbTitle.textContent = "⚠️ Almost ready!";
+          fbMsg.textContent = "Please choose all 3 parts (1. article/container, 2. food/drink, 3. adjective) before placing your order!";
+          return;
+        }
+
+        const isFoodOk = state.selFood === item.targetFood;
+        const isQuantOk = item.validQuantifiers.includes(state.selQuantifier);
+        const isAdjOk = state.selAdj === item.targetAdj;
+
+        if (isFoodOk && isQuantOk && isAdjOk) {
+          playTone('success');
+          state.m1Locked = true;
+          state.streak += 1;
+          state.score += 100 + (state.streak > 1 ? 20 : 0);
+
+          document.getElementById('m1Score').textContent = state.score;
+          document.getElementById('m1Streak').textContent = state.streak;
+
+          fb.className = 'feedback-box success';
+          fbTitle.textContent = "🎉 Delicious Order! +100 pts";
+          fbMsg.textContent = item.explanation;
+          document.getElementById('m1CheckBtn').disabled = true;
+          document.getElementById('m1NextBtn').style.display = 'inline-flex';
+        } else {
+          playTone('error');
+          state.streak = 0;
+          document.getElementById('m1Streak').textContent = 0;
+
+          fb.className = 'feedback-box error';
+          fbTitle.textContent = "🤔 Check your order carefully!";
+
+          if (!isFoodOk) {
+            fbMsg.textContent = `Look at your craving hint again! We are looking for "${item.targetFood}".`;
+          } else if (!isQuantOk) {
+            fbMsg.textContent = `Great choice of ${item.targetFood}, but "${state.selQuantifier} ${item.targetFood}" doesn't match countable/uncountable rules! Try another option in Step 1.`;
+          } else {
+            fbMsg.textContent = `Check Step 3! Which adjective best describes ${item.targetFood} in your craving?`;
+          }
+        }
+      });
+
+      document.getElementById('m1NextBtn').addEventListener('click', () => {
+        playTone('click');
+        state.index += 1;
+        if (state.index < state.maxQuestions) {
+          renderMode1Question();
+        } else {
+          showSummary();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. MODE 2 LOGIC: SPEED WAITER
+         ---------------------------------------------------------------------- */
+      let m2Deck = [];
+
+      function startMode2(isTimed) {
+        playTone('click');
+        state.currentMode = 'mode2';
+        state.m2Timed = isTimed;
+        m2Deck = shuffleArray(MODE2_CUSTOMERS);
+        state.index = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.maxQuestions = m2Deck.length;
+        showScreen('mode2');
+        renderMode2Customer();
+      }
+
+      function renderMode2Customer() {
+        clearTimer();
+        const cust = m2Deck[state.index];
+        state.m2Locked = false;
+
+        document.getElementById('m2Progress').textContent = `${state.index + 1} / ${state.maxQuestions}`;
+        document.getElementById('m2Score').textContent = state.score;
+        document.getElementById('m2Streak').textContent = state.streak;
+
+        document.getElementById('m2CustomerEmoji').textContent = cust.customerEmoji;
+        document.getElementById('m2CustomerName').textContent = `Customer ${cust.customerName} says:`;
+        document.getElementById('m2FoodEmoji').textContent = cust.emoji;
+        document.getElementById('m2FoodLabel').textContent = cust.itemText;
+        document.getElementById('m2ContainerMain').textContent = cust.containerLabel;
+
+        document.getElementById('m2SentenceDisplay').innerHTML =
+          `"${cust.sentenceBefore}<span class="gap-highlight">___</span>${cust.sentenceAfter}"`;
+
+        const fb = document.getElementById('m2Feedback');
+        fb.className = 'feedback-box';
+
+        const timerWrap = document.getElementById('m2TimerWrap');
+        const timerFill = document.getElementById('m2TimerFill');
+
+        if (state.m2Timed) {
+          timerWrap.style.display = 'block';
+          state.timeLeft = 100;
+          timerFill.style.width = '100%';
+          state.timerInterval = setInterval(() => {
+            state.timeLeft -= 1.25; // ~8 seconds per customer
+            timerFill.style.width = Math.max(0, state.timeLeft) + '%';
+            if (state.timeLeft <= 0) {
+              clearTimer();
+              handleMode2Answer(null, true);
+            }
+          }, 100);
+        } else {
+          timerWrap.style.display = 'none';
+        }
+      }
+
+      function handleMode2Answer(choice, timedOut = false) {
+        if (state.m2Locked) return;
+        state.m2Locked = true;
+        clearTimer();
+
+        const cust = m2Deck[state.index];
+        const fb = document.getElementById('m2Feedback');
+        const fbTitle = document.getElementById('m2FeedbackTitle');
+        const fbMsg = document.getElementById('m2FeedbackMsg');
+
+        const accepted = [cust.correctChoice].concat(cust.alsoAccept || []);
+        const isCorrect = !timedOut && accepted.includes(choice);
+
+        const chosenWord = choice === 'container'
+          ? cust.containerLabel
+          : (choice || '___');
+
+        document.getElementById('m2SentenceDisplay').innerHTML =
+          `"${cust.sentenceBefore}<span class="gap-highlight">${isCorrect ? chosenWord : (cust.correctChoice === 'container' ? cust.containerLabel : cust.correctChoice)}</span>${cust.sentenceAfter}"`;
+
+        if (isCorrect) {
+          playTone('success');
+          state.streak += 1;
+          state.score += 100 + (state.streak > 1 ? 20 : 0);
+          document.getElementById('m2Score').textContent = state.score;
+          document.getElementById('m2Streak').textContent = state.streak;
+
+          fb.className = 'feedback-box success';
+          fbTitle.textContent = "✅ Perfect Service! +100 pts";
+          fbMsg.textContent = cust.reason;
+        } else {
+          playTone('error');
+          state.streak = 0;
+          document.getElementById('m2Streak').textContent = 0;
+
+          fb.className = 'feedback-box error';
+          fbTitle.textContent = timedOut ? "⏰ Time's up!" : "❌ Not quite right!";
+          fbMsg.textContent = cust.reason;
+        }
+      }
+
+      document.querySelectorAll('.tray-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-choice');
+          handleMode2Answer(choice, false);
+        });
+      });
+
+      document.getElementById('m2NextBtn').addEventListener('click', () => {
+        playTone('click');
+        state.index += 1;
+        if (state.index < state.maxQuestions) {
+          renderMode2Customer();
+        } else {
+          showSummary();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SUMMARY SCREEN & GLOBAL CONTROLS
+         ---------------------------------------------------------------------- */
+      function showSummary() {
+        showScreen('summary');
+        const maxPossible = state.maxQuestions * 100;
+        const ratio = state.score / maxPossible;
+        let stars = "⭐";
+        if (ratio >= 0.85) stars = "⭐⭐⭐";
+        else if (ratio >= 0.5) stars = "⭐⭐";
+
+        document.getElementById('summaryStars').textContent = stars;
+        document.getElementById('summaryScore').textContent = `Final Score: ${state.score} pts`;
+      }
+
+      document.getElementById('startMode1').addEventListener('click', startMode1);
+      document.getElementById('startMode2Timed').addEventListener('click', () => startMode2(true));
+      document.getElementById('startMode2Relaxed').addEventListener('click', () => startMode2(false));
+
+      document.getElementById('btnPlayAgain').addEventListener('click', () => {
+        if (state.currentMode === 'mode1') startMode1();
+        else startMode2(state.m2Timed);
+      });
+
+      document.getElementById('btnBackToMenu').addEventListener('click', () => {
+        playTone('click');
+        showScreen('start');
+      });
+
+      btnHome.addEventListener('click', () => {
+        playTone('click');
+        showScreen('start');
+      });
+
+      btnSoundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        btnSoundToggle.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+        if (soundEnabled) playTone('click');
+      });
+
+      // Grammar Helper Modal Controls
+      btnGrammarHelper.addEventListener('click', () => {
+        playTone('click');
+        grammarModal.classList.add('open');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        playTone('click');
+        grammarModal.classList.remove('open');
+      });
+
+      grammarModal.addEventListener('click', (e) => {
+        if (e.target === grammarModal) {
+          grammarModal.classList.remove('open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
